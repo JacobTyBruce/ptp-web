@@ -1,0 +1,41 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      - .:/workspace:cached
+      - go-mod-cache:/go/pkg/mod
+    working_dir: /workspace
+    command: sleep infinity
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgres://pikes:pikes@db:5432/pikes
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+      - "3002:3002"
+      - "8080:8080"
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pikes
+      POSTGRES_PASSWORD: pikes
+      POSTGRES_DB: pikes
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pikes"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  go-mod-cache:
+  postgres-data:

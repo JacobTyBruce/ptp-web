@@ -1,0 +1,44 @@
+{
+  "name": "UAH Pikes",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Vue.volar",
+        "golang.go",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "ms-azuretools.vscode-docker",
+        "EditorConfig.EditorConfig",
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-pg"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "[go]": {
+          "editor.defaultFormatter": "golang.go",
+          "editor.formatOnSave": true
+        },
+        "go.toolsManagement.autoUpdate": true,
+        "go.useLanguageServer": true,
+        "sqltools.connections": [
+          {
+            "name": "Pikes DB (dev)",
+            "driver": "PostgreSQL",
+            "host": "db",
+            "port": 5432,
+            "database": "pikes",
+            "username": "pikes",
+            "password": "pikes"
+          }
+        ]
+      }
+    }
+  },
+  "forwardPorts": [3000, 3001, 3002, 5432, 8080],
+  "postCreateCommand": "cd /workspace/frontend && npm install && cd /workspace/api && go mod download",
+  "remoteUser": "vscode"
+}
