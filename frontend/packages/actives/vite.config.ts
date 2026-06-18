@@ -1,5 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
@@ -9,5 +9,8 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
       '@uahpikes/shared': fileURLToPath(new URL('../shared/src', import.meta.url)),
     },
+  },
+  test: {
+    environment: 'jsdom',
   },
 })

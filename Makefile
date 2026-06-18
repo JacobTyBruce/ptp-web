@@ -1,4 +1,4 @@
-.PHONY: install dev-api dev-www dev-actives dev-alumni build lint type-check api-tidy
+.PHONY: install dev-api dev-www dev-actives dev-alumni build lint type-check test test-api test-frontend test-e2e api-tidy
 
 install:
 	cd frontend && npm install
@@ -19,6 +19,20 @@ dev-alumni:
 build:
 	cd frontend && npm run build
 	cd api && go build -o bin/server ./cmd/server
+
+test: test-frontend test-api
+
+test-frontend:
+	cd frontend && npm test
+
+test-e2e:
+	cd frontend && npm run test:e2e
+
+test-api:
+	cd api && go test ./...
+
+test-api-verbose:
+	cd api && go test -v ./...
 
 lint:
 	cd frontend && npm run lint --workspaces --if-present
