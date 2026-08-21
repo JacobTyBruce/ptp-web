@@ -4,6 +4,8 @@ install:
 	cd frontend && npm install
 	cd api && go mod download
 
+dev-all: dev-api dev-www dev-actives dev-alumni
+
 dev-api:
 	cd api && go run ./cmd/server
 
@@ -20,7 +22,7 @@ build:
 	cd frontend && npm run build
 	cd api && go build -o bin/server ./cmd/server
 
-test: test-frontend test-api
+test: test-frontend test-e2e test-api
 
 test-frontend:
 	cd frontend && npm test
